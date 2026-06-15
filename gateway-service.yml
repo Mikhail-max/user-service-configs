@@ -14,3 +14,8 @@ spring:
           uri: lb://user-service
           predicates:
             - Path=/api/users/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
