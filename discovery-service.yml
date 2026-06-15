@@ -1,19 +1,15 @@
 server:
-  port: 8888
+  port: 8761
 
-spring:
-  application:
-    name: config-server
-  cloud:
-    config:
-      server:
-        git:
-          uri: https://github.com/Mikhail-max/user-service-configs.git
-          default-label: main
-          clone-on-start: true
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    wait-time-in-ms-when-sync-empty: 0
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,refresh
+        include: health,info
